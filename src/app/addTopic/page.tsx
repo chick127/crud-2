@@ -1,11 +1,15 @@
 'use client'
-import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
+import { redirect, useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
 export default function AddTopicPage() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const router = useRouter()
+
+  const { status, data: session } = useSession()
+  if (status) redirect('/login')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
